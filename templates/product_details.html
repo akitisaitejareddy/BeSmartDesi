@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Product Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<h1>{{ product[1] }}</h1>
+
+<hr>
+
+<h2>Product Information</h2>
+
+<p><strong>Category:</strong> {{ product[2] }}</p>
+
+<p><strong>Cost Price:</strong> £{{ product[3] }}</p>
+
+<p><strong>Selling Price:</strong> £{{ product[4] }}</p>
+
+<p><strong>Profit:</strong> £{{ product[5] }}</p>
+
+<p><strong>Margin:</strong> {{ product[6] }}%</p>
+
+<p><strong>Opportunity Score:</strong> {{ product[7] }}/100</p>
+
+<p><strong>Recommendation:</strong> {{ recommendation }}</p>
+
+<br>
+
+<a href="/edit/{{ product[0] }}">
+    <button>Edit Product</button>
+</a>
+
+<a href="/delete/{{ product[0] }}">
+    <button>Delete Product</button>
+</a>
+
+<a href="/">
+    <button>Back to Dashboard</button>
+</a>
+
+</body>
+
+</html>

@@ -1,0 +1,243 @@
+from flask import Flask, render_template, request, redirect, session
+
+import database
+
+import scoring
+
+app = Flask(__name__)
+
+app.secret_key = "besmartdesi-secret-key"
+
+def login_required():
+
+    if "user" not in session:
+
+        return False
+
+    return True
+
+database.create_table()
+
+database.create_users_table()
+
+@app.route("/register", methods=["GET","POST"])
+def register():
+
+
+    if request.method == "POST":
+
+
+        username = request.form["username"]
+
+        password = request.form["password"]
+
+
+        database.create_user(
+            username,
+            password
+        )
+
+
+        return redirect("/login")
+
+
+
+    return render_template("register.html")
+
+@app.route("/login", methods=["GET","POST"])
+def login():
+
+
+    if request.method == "POST":
+
+
+        username = request.form["username"]
+
+        password = request.form["password"]
+
+
+        user = database.check_user(
+            username,
+            password
+        )
+
+
+        if user:
+
+            session["user"] = user[1]
+
+            return redirect("/")
+
+
+        else:
+
+            return "Invalid username or password"
+
+
+
+    return render_template("login.html")
+
+
+
+@app.route("/")
+def home():
+
+
+    if not login_required():
+
+        return redirect("/login")
+
+    if "user" not in session:
+
+        return redirect("/login")
+
+    search = request.args.get("search", "")
+
+    sort = request.args.get("sort", "")
+
+    products = database.get_products(
+      search,
+      sort
+)
+
+    dashboard = database.get_dashboard_data()
+
+    dashboard = database.get_dashboard_data()
+
+
+    return render_template(
+    "index.html",
+    products=products,
+    dashboard=dashboard,
+    search=search,
+    sort=sort
+
+)
+
+@app.route("/logout")
+def logout():
+
+    session.pop("user",None)
+
+    return redirect("/login")
+
+@app.route("/add", methods=["GET","POST"])
+def add_product():
+
+    if not login_required():
+    
+        return redirect("/login")
+
+    if request.method == "POST":
+
+
+        name = request.form["name"]
+
+        category = request.form["category"]
+
+        cost = float(request.form["cost"])
+
+        selling = float(request.form["selling"])
+
+
+
+        database.add_product(
+            name,
+            category,
+            cost,
+            selling
+        )
+
+
+        return redirect("/")
+
+
+    return render_template(
+        "add_product.html"
+    )
+
+
+@app.route("/delete/<int:id>")
+def delete_product(id):
+
+    if not login_required():
+    
+        return redirect("/login")
+    
+    database.delete_product(id)
+
+    return redirect("/")
+
+
+
+@app.route("/edit/<int:id>", methods=["GET","POST"])
+def edit_product(id):
+
+    if not login_required():
+    
+        return redirect("/login")
+
+
+    product = database.get_product(id)
+
+
+
+    if request.method == "POST":
+
+
+        name = request.form["name"]
+
+        category = request.form["category"]
+
+        cost = float(request.form["cost"])
+
+        selling = float(request.form["selling"])
+
+
+
+        database.update_product(
+
+            id,
+            name,
+            category,
+            cost,
+            selling
+
+        )
+
+
+        return redirect("/")
+
+
+
+    return render_template(
+
+        "edit_product.html",
+
+        product=product
+
+    )
+
+
+@app.route("/product/<int:id>")
+def product_details(id):
+
+    if not login_required():
+        return redirect("/login")
+
+    product = database.get_product(id)
+
+    if product is None:
+        return "Product not found"
+
+    recommendation = scoring.get_recommendation(product[7])
+
+    return render_template(
+        "product_details.html",
+        product=product,
+        recommendation=recommendation
+    )
+
+if __name__ == "__main__":
+
+    app.run(debug=True)

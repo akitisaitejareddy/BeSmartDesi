@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Edit Product</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<h1>Edit Product</h1>
+
+
+<form method="POST">
+
+
+Name:
+
+<input 
+name="name"
+value="{{product[1]}}">
+
+
+<br><br>
+
+
+Category:
+
+<input 
+name="category"
+value="{{product[2]}}">
+
+
+<br><br>
+
+
+Cost:
+
+<input 
+name="cost"
+value="{{product[3]}}">
+
+
+<br><br>
+
+
+Selling Price:
+
+<input 
+name="selling"
+value="{{product[4]}}">
+
+
+<br><br>
+
+
+<button type="submit">
+Update Product
+</button>
+
+
+</form>
+
+
+</body>
+
+</html>
