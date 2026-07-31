@@ -4,9 +4,17 @@ import database
 
 import scoring
 
+from models import db
+
 app = Flask(__name__)
 
 app.secret_key = "besmartdesi-secret-key"
+
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///besmartdesi_new.db"
+
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+db.init_app(app)
 
 def login_required():
 
@@ -16,9 +24,12 @@ def login_required():
 
     return True
 
-database.create_table()
+User.query.filter_by()
+db.session.add()
+db.session.commit()
 
-database.create_users_table()
+with app.app_context():
+    db.create_all()
 
 @app.route("/register", methods=["GET","POST"])
 def register():
