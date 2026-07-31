@@ -2,9 +2,11 @@ from flask import Flask, render_template, request, redirect, session
 
 import database
 
-import scoring
+from services import scoring
 
 from models import db
+from models.user import User
+from models.product import Product
 
 app = Flask(__name__)
 
@@ -24,9 +26,6 @@ def login_required():
 
     return True
 
-User.query.filter_by()
-db.session.add()
-db.session.commit()
 
 with app.app_context():
     db.create_all()

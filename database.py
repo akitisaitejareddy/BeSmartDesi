@@ -1,6 +1,6 @@
 import sqlite3
 
-import scoring
+from services import scoring
 
 from werkzeug.security import generate_password_hash, check_password_hash
 
