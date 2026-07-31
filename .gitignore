@@ -4,7 +4,6 @@ __pycache__/
 .env
 node_modules/
 venv/
-__pycache__/
 *.db
 .idea/
 instance/*.db
